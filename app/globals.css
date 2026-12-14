@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/* Lumos Global brand tokens — taken from the live lumosglobal.com.au stylesheet */
+@theme {
+  --color-amber: #ffc107;        /* --primary-color */
+  --color-amber-deep: #fdb522;   /* --lomus-color (logo) */
+  --color-amber-hover: #f7be38;
+  --color-amber-50: #fffaeb;     /* tint derived from primary, for light section backgrounds */
+  --color-amber-100: #fff1c2;
+  --color-ink: #0a0a0a;          /* --secondary-color */
+  --color-ink-800: #141414;
+  --color-ink-700: #1f1f1f;
+  --color-heading: #0f172a;      /* --aboutus-ink */
+  --color-body: #334155;         /* --aboutus-ink-soft */
+  --color-mist: #f8fafc;         /* --process-bg-color */
+  --color-cloud: #f1f5f9;        /* --testimonial-bg-color */
+
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-dash: dash 2.6s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes dash {
+  to { stroke-dashoffset: -40; }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 10rem; /* room for sticky header + "On this page" bar */
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-body antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-heading;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  ::selection { background: var(--color-amber); color: var(--color-ink); }
+  :focus-visible {
+    outline: 3px solid var(--color-amber);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
+  }
+
+  /* Small uppercase label above section headings */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-display text-[0.75rem] font-semibold uppercase tracking-[0.18em];
+  }
+  .eyebrow::before {
+    content: "";
+    @apply inline-block h-[3px] w-6 -skew-x-[20deg] rounded-full bg-amber;
+  }
+
+  /* Marker-style highlight: amber behind dark text, keeps contrast on light backgrounds */
+  .mark {
+    background-image: linear-gradient(transparent 62%, rgba(255, 193, 7, 0.55) 62%);
+    @apply px-0.5;
+  }
+
+  .h2 {
+    @apply text-[1.9rem] font-bold leading-[1.15] sm:text-[2.4rem] lg:text-[2.75rem];
+  }
+  .h3 {
+    @apply text-[1.2rem] font-semibold leading-snug sm:text-[1.35rem];
+  }
+  .lead {
+    @apply text-[1.08rem] leading-[1.75] sm:text-[1.15rem];
+  }
+
+  .card {
+    @apply rounded-3xl border border-ink/[0.06] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_40px_-20px_rgba(15,23,42,0.18)];
+  }
+
+  .text-link {
+    @apply inline-flex items-center gap-1.5 font-display font-semibold text-ink underline decoration-amber decoration-2 underline-offset-[6px] transition hover:decoration-ink;
+  }
+
+  .prose-links a {
+    @apply font-semibold underline decoration-amber decoration-2 underline-offset-4 hover:decoration-current;
+  }
+
+  /* Subtle dot-grid pattern for backgrounds */
+  .bg-dots {
+    background-image: radial-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .bg-dots-light {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+/* Pill buttons — matches the live site's .btn (border-radius 50px) */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-display text-[0.95rem] font-semibold leading-6 transition duration-300;
+  transition-timing-function: var(--ease-out-soft);
+}
+@utility btn-amber {
+  @apply btn bg-amber text-ink shadow-[0_10px_30px_-10px_rgba(255,193,7,0.7)] hover:-translate-y-0.5 hover:bg-amber-hover;
+}
+@utility btn-ink {
+  @apply btn bg-ink text-white hover:-translate-y-0.5 hover:bg-ink-700;
+}
+@utility btn-outline-light {
+  @apply btn border border-white/30 text-white hover:border-amber hover:text-amber;
+}
+@utility btn-outline-dark {
+  @apply btn border border-ink/20 text-ink hover:border-ink;
+}
+
+/* Scroll-reveal: only hides content when JavaScript is running and motion is allowed */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.8s var(--ease-out-soft), transform 0.8s var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js [data-reveal][data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The map's moving routes wait until the map scrolls into view */
+[data-reveal]:not([data-visible="true"]) .animate-dash { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
